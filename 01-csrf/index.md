@@ -104,3 +104,19 @@ email=wiener@normal‑user.com
 > 
 > **注意**
 > 尽管 CSRF 通常是结合基于 Cookie 的会话机制来讲解，但在其他场景下同样会产生该漏洞：只要应用会自动向请求中附加用户身份凭证，就可能出现 CSRF，例如 HTTP 基础认证、基于证书的认证。
+>
+
+### 4.如何构造CSRF攻击
+>*Manually creating the HTML needed for a CSRF exploit can be cumbersome, particularly where the desired request contains a large number of parameters, or there are other quirks in the request. The easiest way to construct a CSRF exploit is using the CSRF PoC generator that is built in to Burp Suite Professional:*
+手动编写 CSRF 攻击载荷所需的 HTML 代码会比较繁琐，尤其当目标请求包含大量参数，或是请求存在一些特殊细节时。构造 CSRF 攻击载荷最简便的方式，是使用 Burp Suite 专业版内置的 CSRF PoC 生成器：
+>- *Select a request anywhere in Burp Suite Professional that you want to test or exploit.*
+在 Burp Suite 专业版中，任选一条你需要测试或利用的请求。
+>- *From the right-click context menu, select Engagement tools / Generate CSRF PoC.*
+在右键弹出菜单中，选择`Engagement tools（辅助工具）`→`Generate CSRF PoC（生成CSRF概念验证代码）`。
+>- *Burp Suite will generate some HTML that will trigger the selected request (minus cookies, which will be added automatically by the victim's browser).*
+Burp Suite 会生成一段 HTML 代码，该代码可以触发选中的请求（**不含 Cookie，Cookie 将由受害用户的浏览器自动附加**）。
+>- *You can tweak various options in the CSRF PoC generator to fine-tune aspects of the attack. You might need to do this in some unusual situations to deal with quirky features of requests.*
+你可以调整 CSRF PoC 生成器内的各项选项，对攻击的细节进行微调。遇到部分特殊场景时，需要通过该操作适配请求的特殊特征。
+>- Copy the generated HTML into a web page, view it in a browser that is logged in to the vulnerable website, and test whether the intended request is issued successfully and the desired action occurs.
+将生成的 HTML 复制到网页中，使用一个已经登录漏洞网站的浏览器打开该网页，测试目标请求是否成功发出、预期的业务操作是否被执行。
+
